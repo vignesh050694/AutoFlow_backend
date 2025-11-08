@@ -123,7 +123,8 @@ Output only factual sentences based on the data above:
         self,
         story_text: str,
         user_id: UUID,
-        metadata: Dict[str, Any] | None = None
+        metadata: Dict[str, Any] | None = None,
+        profile_id: str | None = None
     ) -> List[str]:
         """
         Store the generated story in the knowledge base with embeddings.
@@ -134,6 +135,7 @@ Output only factual sentences based on the data above:
             story_text: The story text to store
             user_id: User ID for filtering
             metadata: Additional metadata (filename, page numbers, etc.)
+            profile_id: Profile ID for context separation (defaults to "default")
             
         Returns:
             List of chunk_ids for all stored chunks
@@ -169,9 +171,13 @@ Output only factual sentences based on the data above:
                 embedding_vector = embedding_response.data[0].embedding
                 chunk_id = str(uuid4())
                 
+                # Use "default" profile if none specified
+                profile = profile_id if profile_id else "default"
+                
                 # Prepare metadata
                 point_metadata = {
                     "user_id": str(user_id),
+                    "profile_id": profile,
                     "chunk_text": chunk_text,  # Changed from "text" to "chunk_text" for consistency
                     "chunk_index": idx,
                     "total_chunks": total_chunks
@@ -205,7 +211,8 @@ Output only factual sentences based on the data above:
     async def process_pdf_and_store(
         self,
         file_path: str,
-        user_id: UUID
+        user_id: UUID,
+        profile_id: str | None = None
     ) -> Dict[str, Any]:
         """
         Process PDF file, extract text as story using vision model, and store in knowledge base.
@@ -213,6 +220,7 @@ Output only factual sentences based on the data above:
         Args:
             file_path: Path to the uploaded PDF file
             user_id: UUID of the user
+            profile_id: Profile ID for context separation (defaults to "default")
             
         Returns:
             Dictionary with story_text, chunk_ids, and chunk_count
@@ -234,7 +242,8 @@ Output only factual sentences based on the data above:
             chunk_ids = self.store_story_in_knowledge_base(
                 story_text,
                 user_id,
-                metadata={"filename": Path(file_path).name, "source_type": "pdf"}
+                metadata={"filename": Path(file_path).name, "source_type": "pdf"},
+                profile_id=profile_id
             )
             
             return {
@@ -251,7 +260,8 @@ Output only factual sentences based on the data above:
         self,
         user_input: Dict[str, Any],
         user_id: UUID,
-        skip_story_generation: bool = False
+        skip_story_generation: bool = False,
+        profile_id: str | None = None
     ) -> Dict[str, Any]:
         """
         Complete workflow: convert to story and store in knowledge base.
@@ -260,6 +270,7 @@ Output only factual sentences based on the data above:
             user_input: Dictionary of user information
             user_id: UUID of the user
             skip_story_generation: If True, store input as-is without story conversion
+            profile_id: Profile ID for context separation (defaults to "default")
             
         Returns:
             Dictionary with story_text, chunk_ids, and chunk_count
@@ -274,7 +285,7 @@ Output only factual sentences based on the data above:
                 story_text = await self.convert_to_story(user_input)
             
             # Store in knowledge base (returns list of chunk IDs)
-            chunk_ids = self.store_story_in_knowledge_base(story_text, user_id)
+            chunk_ids = self.store_story_in_knowledge_base(story_text, user_id, profile_id=profile_id)
             
             return {
                 "story_text": story_text,

@@ -77,10 +77,12 @@ async def add_story_to_knowledge_base(
         result = await story_service.process_and_store(
             user_input=data.data,
             user_id=user_uuid,
-            skip_story_generation=data.skip_story_generation
+            skip_story_generation=data.skip_story_generation,
+            profile_id=data.profile_id
         )
         
-        logger.info(f"Successfully added story to knowledge base for user {user_id} ({result['chunk_count']} chunks)")
+        profile_log = data.profile_id if data.profile_id else "default"
+        logger.info(f"Successfully added story to knowledge base for user {user_id}, profile {profile_log} ({result['chunk_count']} chunks)")
         
         return AddStoryResponse(
             success=True,
@@ -108,7 +110,8 @@ async def add_story_to_knowledge_base(
 async def upload_pdf_to_knowledge_base(
     request: Request,
     file: UploadFile = File(..., description="PDF file to process and store"),
-    user_id: str = Form(default="00000000-0000-0000-0000-000000000001")
+    user_id: str = Form(default="00000000-0000-0000-0000-000000000001"),
+    profile_id: str = Form(default=None, description="Profile ID to associate with the PDF")
 ):
     """
     Upload PDF to knowledge base - extracts text as story using vision model.
@@ -181,10 +184,12 @@ async def upload_pdf_to_knowledge_base(
         # Process PDF and store
         result = await story_service.process_pdf_and_store(
             file_path=temp_file_path,
-            user_id=user_uuid
+            user_id=user_uuid,
+            profile_id=profile_id
         )
         
-        logger.info(f"Successfully added PDF to knowledge base for user {user_id} ({result['chunk_count']} chunks)")
+        profile_log = profile_id if profile_id else "default"
+        logger.info(f"Successfully added PDF to knowledge base for user {user_id}, profile {profile_log} ({result['chunk_count']} chunks)")
         
         return AddStoryResponse(
             success=True,

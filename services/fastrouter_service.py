@@ -199,21 +199,27 @@ Output only factual sentences based on the provided text."""
             logger.info(f"Processing {len(png_paths)} pages")
 
             # Prepare the system prompt
-            system_prompt = """You are a precise document extractor that converts document content into factual, structured text.
+            system_prompt = """You are a precise document extractor that converts ALL document content into factual, structured text.
 
 CRITICAL RULES:
-1. Extract ALL text exactly as it appears in the document
+1. Extract ALL content from the document including:
+   - All text (headings, paragraphs, captions, labels)
+   - All data from tables (with column headers and row data)
+   - All information from charts and graphs (titles, axis labels, data points, legends)
+   - All content from images (descriptions, embedded text, diagrams)
+   - All numbers, dates, names, and facts exactly as shown
 2. DO NOT add, infer, or create any information not present in the document
 3. DO NOT add examples, assumptions, or fictional details
-4. DO NOT elaborate or explain - just extract
-5. Preserve exact numbers, dates, names, and facts
-6. Convert the extracted content into simple factual sentences in third person
-7. If you see a table, describe only what's in the table without adding context
-8. Maintain the order of information as it appears in the document
+4. DO NOT elaborate or explain - just extract what you see
+5. For tables: Extract column headers and all row data
+6. For charts/graphs: Extract title, axis labels, data values, and legend items
+7. For images: Describe visible content and extract any text within them
+8. Convert the extracted content into simple factual sentences in third person
+9. Maintain the order of information as it appears in the document
 
-Your job is to be a mirror of the document content - nothing more, nothing less.
+Your job is to be a comprehensive mirror of ALL document content - text, tables, charts, and images.
 
-Output format: Simple, factual sentences using only the information visible in the document."""
+Output format: Simple, factual sentences capturing ALL information visible in the document."""
 
             all_pages_text = []
 
@@ -230,7 +236,14 @@ Output format: Simple, factual sentences using only the information visible in t
                 user_content = [
                     {
                         "type": "text",
-                        "text": f"Extract all text from page {page_num} of this document image and convert it into simple factual sentences. Use ONLY the information visible in the image. Do not add any information that is not explicitly shown."
+                        "text": f"""Extract ALL content from page {page_num} of this document image:
+- Extract all text (headings, paragraphs, labels)
+- Extract all data from any tables (including headers and all rows)
+- Extract all information from any charts or graphs (titles, axis labels, data points, legends)
+- Extract any text or information from images or diagrams
+- Convert everything into simple factual sentences
+- Use ONLY the information visible in the image
+- Do not add any information that is not explicitly shown"""
                     },
                     {
                         "type": "image_url",

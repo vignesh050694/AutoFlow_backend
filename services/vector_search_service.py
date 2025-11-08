@@ -55,7 +55,8 @@ class VectorSearchService:
         self,
         user_id: UUID,
         fields: List[FormField],
-        top_k: int | None = None
+        top_k: int | None = None,
+        profile_id: str | None = None
     ) -> List[ProfileChunk]:
         """
         Generate search query from all fields and retrieve relevant chunks.
@@ -65,6 +66,7 @@ class VectorSearchService:
             user_id: UUID of the user to filter results by
             fields: List of form fields to search for
             top_k: Optional override for number of results (uses instance default if None)
+            profile_id: Profile ID to filter by (defaults to "default")
             
         Returns:
             List of ProfileChunk objects with similarity scores above threshold
@@ -87,17 +89,24 @@ class VectorSearchService:
         
         # Perform vector search in Qdrant with semantic similarity
         try:
-            # Filter by user_id
+            # Use "default" profile if none specified
+            profile = profile_id if profile_id else "default"
+            
+            # Filter by user_id AND profile_id
             search_filter = Filter(
                 must=[
                     FieldCondition(
                         key="user_id",
                         match=MatchValue(value=str(user_id))
+                    ),
+                    FieldCondition(
+                        key="profile_id",
+                        match=MatchValue(value=profile)
                     )
                 ]
             )
             
-            logger.info(f"Searching with filter user_id={user_id}, threshold={self.similarity_threshold}")
+            logger.info(f"Searching with filter user_id={user_id}, profile_id={profile}, threshold={self.similarity_threshold}")
             
             # Perform semantic search with lower threshold for better recall
             search_results = self.qdrant.search(

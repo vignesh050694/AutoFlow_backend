@@ -104,6 +104,10 @@ class FieldDataRequest(BaseModel):
     """Schema for form field data submission."""
     url: str
     fields: List[FormField]
+    profile_id: Optional[str] = Field(
+        default=None,
+        description="Profile ID to use for autofill. If None, uses 'default' profile"
+    )
 
 
 # Profile Management Schemas
@@ -171,6 +175,10 @@ class AddStoryRequest(BaseModel):
     skip_story_generation: bool = Field(
         default=False,
         description="If True, stores data as-is without converting to story format"
+    )
+    profile_id: Optional[str] = Field(
+        default=None,
+        description="Profile ID to associate with this data. If None, uses 'default' profile"
     )
 
 

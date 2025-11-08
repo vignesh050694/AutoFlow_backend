@@ -107,13 +107,14 @@ async def receive_field_data(
     """
     start_time = time.time()
     
-    # Use hardcoded user ID for single user MVP
-    user_id = UUID("87f6ee1b-0ca8-4071-a50d-56671c6febe8")
+    # Use hardcoded user ID for single user MVP (matches data storage)
+    user_id = UUID("00000000-0000-0000-0000-000000000001")
     
     # Log the incoming request data
     logger.info("=== INCOMING REQUEST DATA ===")
     logger.info(f"URL: {field_data.url}")
     logger.info(f"Fields count: {len(field_data.fields)}")
+    logger.info(f"Profile ID: {field_data.profile_id or 'default'}")
     logger.info(f"Raw request body: {field_data.model_dump_json()}")
     logger.info("=== END REQUEST DATA ===")
     
@@ -134,12 +135,14 @@ async def receive_field_data(
         llm_service: LLMService = services["llm"]
         
         # Step 1: Search for relevant profile chunks
-        logger.info(f"Searching for relevant profile chunks for user {user_id}")
+        profile_log = field_data.profile_id if field_data.profile_id else "default"
+        logger.info(f"Searching for relevant profile chunks for user {user_id}, profile {profile_log}")
         
         try:
             profile_chunks = await vector_search_service.search_relevant_chunks(
                 user_id=user_id,
-                fields=field_data.fields
+                fields=field_data.fields,
+                profile_id=field_data.profile_id
             )
             
             logger.info(f"Found {len(profile_chunks)} relevant profile chunks")

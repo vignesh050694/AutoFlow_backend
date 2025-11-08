@@ -140,8 +140,9 @@ app.add_middleware(
 app.include_router(fields.router)
 app.include_router(pdf.router)
 
-from routers import knowledge
+from routers import knowledge, profiles
 app.include_router(knowledge.router)
+app.include_router(profiles.router)
 
 
 @app.get("/")
