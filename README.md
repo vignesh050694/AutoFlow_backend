@@ -1,70 +1,74 @@
-# 🚀 AutoFlow – AI AutoFill for Any Form or PDF
+# AutoFlow
 
-> **"What Grammarly did for text, AutoFlow does for forms."**
-
----
-
-## 🧠 TL;DR
-
-AutoFlow is an **AI-powered autofill system** that detects and fills **any online or PDF form** using your stored profile data.  
-Built with **Chrome Extension + FastAPI + LangChain**, it understands form fields (even inside Shadow DOM) and completes them instantly.
+> **What Grammarly did for text, AutoFlow does for forms.**
 
 ---
 
-## 💡 Problem
+## What Does It Do?
 
-People waste hours re-typing the same data — names, emails, skills, tax info — into websites and fillable PDFs.  
-Existing autofills only work on a few sites; most forms still require manual entry.
+AutoFlow automatically fills out forms for you — whether it's a job application, Google Form, survey, or document template.
 
----
-
-## ⚙️ Solution
-
-AutoFlow uses AI to **understand** form fields, not just their HTML tags, and fill them automatically.
-
-| Type              | What It Does                                      |
-| ----------------- | ------------------------------------------------- |
-| **Web Forms**     | Detects and fills all fields across any website   |
-| **Fillable PDFs** | Upload → AutoFill → Preview/Download (standard)   |
-| **Any PDF**       | AI vision detects fields → AutoFill (image-based) |
+Just click a button. That's it.
 
 ---
 
-## ✨ Key Features
+## Why You Need This
 
-- 🧩 Universal form detection (HTML + Shadow DOM)
-- 🧠 LLM field-to-profile matching
-- 📄 Fillable PDF form autofill (pypdf)
-- 🎨 **NEW:** Non-fillable PDF autofill with AI vision (Qwen VL)
-- ⚡ Instant "Apply All" filling & live preview
-- 🔍 Transparent logging for debugging
+You type the same information over and over:
 
----
+- Name, email, phone
+- Skills, experience, education
+- Addresses, tax info, bank details
 
-## 🧱 Tech Stack
+AutoFlow remembers everything. One click fills the whole form.
 
-**Frontend:** Chrome Extension (Vanilla JS, Chrome APIs)  
-**Backend:** FastAPI · LangChain · VectorDB (Qdrant) · pypdf/pdfplumber
+⏱ **3 minutes → 8 seconds**
 
 ---
 
-## ⚡ Demo Flow
+## What Can AutoFlow Fill?
 
-1. Visit any form → AutoFlow popup appears
-2. Click “Suggest” → All fields filled by AI
-3. Upload PDF → AutoFlow fills and previews it
+| Where            | How It Works                                      |
+| ---------------- | ------------------------------------------------- |
+| **Web Forms**    | Job sites, surveys, contact forms — any website   |
+| **Google Forms** | Detects questions and fills answers automatically |
+| **PDFs**         | Uploads and fills standard or image-based forms   |
 
-⏱ **Before:** 3 min per form → **After:** 8 sec
+---
+
+## ✨ Smart Features
+
+- 🧠 **AI Understanding**: Knows what "mobile number" means even if the form says "cell phone"
+- 👥 **Multiple Profiles**: Save work info, personal info, or side hustle details separately
+- 💾 **Smart Data Storage**: Remembers your answers and learns from your usage
 
 ---
 
-## 🏆 Highlights
+## How To Use
 
-✅ Works on any website  
-✅ Handles Shadow DOM  
-✅ Real AI field matching (not rule-based)  
-✅ End-to-end working prototype
+1. **Add Your Info**: Open AutoFlow web app and create a profile
+2. **Browse Anywhere**: Visit any form, Google Form, or Google Doc
+3. **Click AutoFlow**: Button appears → click → form fills instantly
 
 ---
+
+## What Makes It Special?
+
+✅ Works everywhere (not just a few sites)  
+✅ Understands form questions like a human  
+✅ Fills Google Forms and Google Docs  
+✅ Manages multiple profiles (work, personal, etc.)
+
+---
+
+## 🔮 Future Integrations
+
+- Connect to business tools (Zoho Books, CRM, QuickBooks, SAP, Salesforce, NetSuite)
+- Template filling with natural language queries
+- Upload Word, Excel, or PDF templates and auto-fill with your data
+
+---
+
+**Mission:** Make form filling extinct.
 
 **Built by:** Vignesh Venkitasamy · November 2025
