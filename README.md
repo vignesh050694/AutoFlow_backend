@@ -71,4 +71,4 @@ AutoFlow remembers everything. One click fills the whole form.
 
 **Mission:** Make form filling extinct.
 
-**Built by:** Vignesh Venkitasamy · November 2025
+**Built by:** Vignesh Venkitasamy · Jan 2026
